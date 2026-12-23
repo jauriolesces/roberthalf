@@ -1,0 +1,15 @@
+{
+  "variantName": "tabs-media-right",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": "rhcl-block-tabbed-content rhcl-tab-item"
+  },
+  "contentPattern": "Interactive tabbed component.",
+  "contentStructure": "One row per tab: [tab label | panel content: image(s), description, label paragraph, bullet list of links, CTA link, optional disclaimer].",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Tabbed component with a scrollable tab strip and prev/next arrows. Each panel shows text (description, label, list of links, CTA) on the left and its images on the right.",
+  "reuseGuidance": "Use for category tabs where every panel pairs copy with a small image collage. Images anywhere in the panel are collected into the right-hand media area.",
+  "sourceUrl": "https://www.roberthalf.com/us/en"
+}

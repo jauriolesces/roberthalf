@@ -1,0 +1,23 @@
+{
+  "variantName": "cards-scroller",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": "rhcl-block-scrolling-cards-collection:nth-of-type(1) rhcl-content-card"
+  },
+  "contentPattern": "Look-alike items each linking to a detail page, in a scrolling row: a dynamic list, so Cards.",
+  "contentStructure": "One row per card: [image | rich text with linked title paragraph and description].",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "A single horizontally scrolling row of look-alike cards (image, linked title, short description) with prev/next arrow controls.",
+  "reuseGuidance": "Use for article/insight teasers that link to detail pages and should scroll rather than wrap. Use cards for a wrapping grid.",
+  "sourceUrl": "https://www.roberthalf.com/us/en",
+  "usageTracking": {
+    "pagesUsing": [
+      "/us/en",
+      "/us/en/find-jobs"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-23"
+  }
+}

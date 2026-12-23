@@ -1,0 +1,20 @@
+{
+  "variantName": "accordion-faq",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": "rhcl-block-qa[variant=collapsible]",
+    "purpose": "Collapsible FAQ list with hairline separators and chevrons",
+    "description": "White band; centered display H2; 8 collapsible questions (8 of 12 columns, centered) separated by hairlines with chevron toggles; answers are body paragraphs with inline links. Interactive collapsible Q&A items. Only vanilla accordion exists; FAQ list with hairline separators and chevrons."
+  },
+  "contentPattern": {
+    "pattern": "one row per item: [question (title) | answer rich text with inline links]",
+    "structure": "One row per item: [question text | answer rich text (paragraphs, lists, inline links)]"
+  },
+  "contentStructure": "One row per item: [question text | answer rich text (paragraphs, lists, inline links)]",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Frequently asked questions. Native details/summary, so items work with keyboard and without JavaScript state.",
+  "reuseGuidance": "Use for Q&A content. Keep the section heading outside the block as default content.",
+  "sourceUrl": "https://www.roberthalf.com/us/en/find-jobs"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "xwalk",
+  "sites": {
+    "roberthalf": {
+      "previewOrg": "jauriolesces",
+      "previewSite": "roberthalf",
+      "contentHostUrl": "author-p56818-e741270.adobeaemcloud.com",
+      "aemSitePath": "/content/roberthalf",
+      "aemAssetsFolderPath": "/content/dam/roberthalf",
+      "aemSiteName": "roberthalf",
+      "aemSiteTitle": "roberthalf",
+      "baseUrl": "https://www.roberthalf.com/us/en",
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

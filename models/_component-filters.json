@@ -35,7 +35,19 @@
       "text",
       "title",
       "title-block",
-      "video"
+      "video",
+      "hero-full-bleed",
+      "cards-scroller",
+      "cards-stats",
+      "columns-features",
+      "tabs-media-right",
+      "carousel-testimonial",
+      "columns-job-search",
+      "columns-steps",
+      "cards-link-list",
+      "cards-contained",
+      "columns-media-split",
+      "accordion-faq"
     ]
   },
   {
@@ -61,6 +73,120 @@
       "title",
       "title-block",
       "video"
+    ]
+  },
+  {
+    "id": "cards-scroller",
+    "components": [
+      "cards-scroller-card"
+    ]
+  },
+  {
+    "id": "cards-stats",
+    "components": [
+      "cards-stats-card"
+    ]
+  },
+  {
+    "id": "columns-features",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "tabs-media-right",
+    "components": [
+      "tabs-media-right-item"
+    ]
+  },
+  {
+    "id": "carousel-testimonial",
+    "components": [
+      "carousel-testimonial-slide"
+    ]
+  },
+  {
+    "id": "columns-job-search",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-steps",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-media-split",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "cards-link-list",
+    "components": [
+      "cards-link-list-card"
+    ]
+  },
+  {
+    "id": "cards-contained",
+    "components": [
+      "cards-contained-card"
+    ]
+  },
+  {
+    "id": "accordion-faq",
+    "components": [
+      "accordion-faq-item"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
+    ]
+  },
+  {
+    "id": "carousel",
+    "components": [
+      "card"
+    ]
+  },
+  {
+    "id": "tabs",
+    "components": [
+      "tabs-item"
+    ]
+  },
+  {
+    "id": "form",
+    "components": [
+      "captcha",
+      "checkbox",
+      "checkbox-group",
+      "date-input",
+      "drop-down",
+      "email",
+      "file-input",
+      "form-accordion",
+      "form-button",
+      "form-fragment",
+      "form-image",
+      "form-modal",
+      "form-reset-button",
+      "form-submit-button",
+      "number-input",
+      "panel",
+      "password",
+      "plain-text",
+      "radio-group",
+      "rating",
+      "telephone-input",
+      "text-input",
+      "tnc",
+      "wizard",
+      "range"
     ]
   }
 ]

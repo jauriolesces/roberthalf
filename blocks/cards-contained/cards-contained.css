@@ -1,0 +1,152 @@
+/*
+ * Cards Contained (source: rhcl-block-stacking-cards card-variant contained-link-list,
+ * rhcl-content-card type tile). Values from source computed styles:
+ * < 768px: 1 column, 16px tile padding, 16px inner gaps, 32px row gap
+ * >= 768px: 2 columns (24px gutter), 24px tile padding, 40px row gap
+ * >= 1024px: 3-column tracks centred in the row, 24px inner gaps, 48px row gap
+ */
+.cards-contained .cards-contained-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-contained .cards-contained-card {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #d2d8dc;
+  border-radius: 32px;
+  background-color: var(--brand-background-color);
+  box-shadow: var(--brand-elevation-8);
+  color: var(--brand-text-color);
+}
+
+/* icon: 40px box holding a 32px line icon (source rhcl-icon size 40, colour #384955) */
+.cards-contained .cards-contained-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  line-height: 0;
+}
+
+.cards-contained .cards-contained-card-icon p {
+  margin: 0;
+}
+
+.cards-contained .cards-contained-card-icon .icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.cards-contained .cards-contained-card-icon img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+@supports (mask-image: url("")) {
+  .cards-contained .cards-contained-card-icon .icon {
+    background-color: #384955;
+    mask: var(--cards-contained-icon) center / contain no-repeat;
+  }
+
+  .cards-contained .cards-contained-card-icon .icon img {
+    opacity: 0;
+  }
+}
+
+.cards-contained .cards-contained-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cards-contained .cards-contained-card-body h3,
+.cards-contained .cards-contained-card-body p {
+  margin: 0;
+}
+
+/* source rhcl-typography display5 (18px / 22px from 1024px, line-height 1.25) */
+.cards-contained .cards-contained-card-body h3 {
+  color: var(--brand-text-color);
+  font-family: var(--brand-body-font-family);
+  font-size: var(--brand-heading-font-size-s);
+  font-weight: var(--brand-subheading-font-weight);
+  line-height: 1.25;
+}
+
+/* source rhcl-typography body2 (14px / 16px from 1024px, line-height 1.5) */
+.cards-contained .cards-contained-card-body p {
+  font-size: var(--brand-body-font-size-s);
+  line-height: 1.5;
+}
+
+/* CTA pinned to the bottom so buttons line up across tiles */
+.cards-contained .cards-contained-card-body .cards-contained-cta {
+  margin-top: auto;
+  padding: 0;
+}
+
+/* source rhcl-button size small at every width: 48px tall, 16px 48px, 14px/16px, arrow icon */
+main .cards-contained a.button.primary:any-link,
+main .cards-contained a.button.secondary:any-link {
+  padding: 16px 48px;
+  font-size: 14px;
+  line-height: 16px;
+}
+
+main .cards-contained a.button.primary:any-link::after,
+main .cards-contained a.button.secondary:any-link::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.75 8h10.5M8.5 3.25 13.25 8 8.5 12.75'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+
+/* source secondary (outlined) hover: 8% dark teal tint, no elevation */
+main .cards-contained a.button.secondary:hover {
+  background-color: rgb(3 57 65 / 8%);
+}
+
+@media (width >= 768px) {
+  .cards-contained .cards-contained-list {
+    gap: 40px 24px;
+  }
+
+  .cards-contained .cards-contained-card {
+    flex-basis: calc((100% - 24px) / 2);
+    padding: 24px;
+  }
+}
+
+@media (width >= 1024px) {
+  .cards-contained .cards-contained-list {
+    gap: 48px 24px;
+  }
+
+  .cards-contained .cards-contained-card {
+    flex-basis: calc((100% - 48px) / 3);
+    gap: 24px;
+  }
+
+  .cards-contained .cards-contained-card-body .cards-contained-cta {
+    padding-top: 8px;
+  }
+}

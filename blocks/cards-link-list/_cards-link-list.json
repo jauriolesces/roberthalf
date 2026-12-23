@@ -1,0 +1,76 @@
+{
+  "definitions": [
+    {
+      "title": "Cards Link List",
+      "id": "cards-link-list",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cards Link List",
+              "filter": "cards-link-list"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Cards Link List Card",
+      "id": "cards-link-list-card",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Cards Link List Card",
+              "model": "cards-link-list-card"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cards-link-list-card",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image (optional)",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Alt Text (DAM)",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageTitle",
+          "label": "Alt Text (Dynamic Media)"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "text",
+          "label": "Text",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards-link-list",
+      "components": [
+        "cards-link-list-card"
+      ]
+    }
+  ]
+}

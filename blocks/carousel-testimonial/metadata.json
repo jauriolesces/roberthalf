@@ -1,0 +1,23 @@
+{
+  "variantName": "carousel-testimonial",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": "rhcl-block-scrolling-cards-collection:nth-of-type(2) rhcl-content-card"
+  },
+  "contentPattern": "Quotations inside an interactive slider stay in the slider's slides; each slide holds quote and attribution (image cell empty).",
+  "contentStructure": "One row per slide: [image (optional, usually empty) | rich text: quote paragraph(s), attribution paragraph].",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Horizontally scrolling testimonial tiles with prev/next arrows; each tile shows a quote and an attribution.",
+  "reuseGuidance": "Use for quotation sliders. The last paragraph of each slide becomes the attribution; the image cell is optional (leave empty when there is no portrait).",
+  "sourceUrl": "https://www.roberthalf.com/us/en",
+  "usageTracking": {
+    "pagesUsing": [
+      "/us/en",
+      "/us/en/find-jobs"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-23"
+  }
+}

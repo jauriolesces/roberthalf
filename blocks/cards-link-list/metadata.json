@@ -1,0 +1,20 @@
+{
+  "variantName": "cards-link-list",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": "rhcl-block-stacking-cards[card-variant=hyperlink-list] rhcl-action-card",
+    "purpose": "Columns of link lists, each with a bold title",
+    "description": "Warm light grey/beige (#f2f1ee) band painted inside the component shadow DOM (rhcl-background--primary-gradient + variant-curve-center): convex curved top edge. Centered display H2 and intro; three equal columns (Popular job titles, Job types, Specializations), each a bold label over a list of underlined teal links. 3-up on desktop, 2-up tablet, stacked mobile. Three look-alike items (label + link list) that wrap 3/2/1 per row: Cards. Image-less link-list columns; differs from cards-scroller (image cards, scrolling) and cards-stats."
+  },
+  "contentPattern": {
+    "pattern": "one row per card: [image | text]",
+    "structure": "One row per card: [optional image (usually empty) | bold title paragraph followed by a bullet list of links]"
+  },
+  "contentStructure": "One row per card: [optional image (usually empty) | bold title paragraph followed by a bullet list of links]",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Directory-style link groups (job titles, job types, specializations). 3-up desktop, 2-up tablet, stacked mobile.",
+  "reuseGuidance": "Use for grouped navigation links without imagery. The title is a fully bold paragraph (or a heading) and labels its list for screen readers. Put the section heading and intro outside the block as default content.",
+  "sourceUrl": "https://www.roberthalf.com/us/en/find-jobs"
+}

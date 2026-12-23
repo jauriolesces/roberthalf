@@ -1,0 +1,310 @@
+/*
+ * Carousel Testimonial (source: RHCL scrolling-cards-collection, testimonial content cards)
+ * Mobile-first; source breakpoints are 768px (tablet) and 1024px (desktop).
+ */
+
+/* section heading before the block (source: centered display1 in an 8-col group) */
+.section:has(.carousel-testimonial) .default-content-wrapper h2 {
+  text-align: center;
+}
+
+.carousel-testimonial {
+  /* how far the source edge fade reaches past the block (the page gutter) */
+  --carousel-testimonial-fade-inset: var(--section-gutter);
+
+  position: relative;
+  padding-bottom: 16px;
+}
+
+/*
+ * scroller: source pads the card row 47px each side inside the content box and offsets
+ * each tile by a 12px margin, so the first tile starts 59px in and the row ends 33px after.
+ */
+.carousel-testimonial .carousel-testimonial-slides {
+  display: flex;
+  gap: 14px;
+  margin: -32px 0 0;
+  padding: 32px 33px 16px 59px;
+  list-style: none;
+  overflow: auto hidden;
+  scrollbar-width: none;
+
+  /* source: 80px edge fade measured from the viewport edge of the gutter */
+  mask-image: linear-gradient(
+    90deg,
+    transparent calc(-1 * var(--carousel-testimonial-fade-inset)),
+    #000 calc(80px - var(--carousel-testimonial-fade-inset)),
+    #000 calc(100% - 80px + var(--carousel-testimonial-fade-inset)),
+    transparent calc(100% + var(--carousel-testimonial-fade-inset))
+  );
+}
+
+.carousel-testimonial .carousel-testimonial-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* tile (source: white, 1px #d2d8dc border, 16/24/32px radius, elevation-12 shadow) */
+.carousel-testimonial .carousel-testimonial-slide {
+  display: flex;
+  flex: 0 0 282px;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid #d2d8dc;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 10%), 0 8px 26px rgb(0 0 0 / 4%), 0 2px 35px rgb(0 0 0 / 2%);
+  color: var(--text-color);
+}
+
+.carousel-testimonial .carousel-testimonial-image {
+  line-height: 0;
+  margin-bottom: 16px;
+}
+
+.carousel-testimonial .carousel-testimonial-image img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.carousel-testimonial .carousel-testimonial-body,
+.carousel-testimonial .carousel-testimonial-body figure {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* quote on top, attribution pinned to the bottom of the tallest tile */
+.carousel-testimonial .carousel-testimonial-body figure {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.carousel-testimonial .carousel-testimonial-body blockquote {
+  margin: 0;
+}
+
+/* quote (source: Noto Sans Light Italic, 16px/24px; 18px/27px desktop) */
+.carousel-testimonial .carousel-testimonial-body blockquote p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: var(--brand-heading-font-weight);
+  line-height: 24px;
+}
+
+/* short quotes (source: quote3 variant for copy under ~100 characters, 22px/30.8px) */
+.carousel-testimonial .carousel-testimonial-short blockquote p {
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+/* attribution (source: rhcl-person-info job title, Noto Sans Regular 14px/21px; 16px/24px desktop) */
+.carousel-testimonial .carousel-testimonial-body figcaption p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: var(--brand-body-font-weight);
+  line-height: 21px;
+}
+
+/* prev / next controls (source: rhcl-scroll-controls, centered on mobile) */
+.carousel-testimonial .carousel-testimonial-controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px 47px 0 0;
+}
+
+.carousel-testimonial .carousel-testimonial-controls[hidden] {
+  display: none;
+}
+
+.carousel-testimonial .carousel-testimonial-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+
+  /* source: 2px outline drawn outside the 48px circle */
+  box-shadow: 0 0 0 2px #033941;
+  background-color: #fff;
+  color: #0b6e76;
+  cursor: pointer;
+}
+
+.carousel-testimonial .carousel-testimonial-controls button:hover {
+  background-color: rgb(3 57 65 / 8%);
+  color: #02282e;
+}
+
+.carousel-testimonial .carousel-testimonial-controls button:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -8px;
+  color: #02282e;
+}
+
+.carousel-testimonial .carousel-testimonial-slides:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 4px;
+}
+
+.carousel-testimonial .carousel-testimonial-controls button:disabled,
+.carousel-testimonial .carousel-testimonial-controls button:disabled:hover {
+  box-shadow: 0 0 0 2px #e2e8eb;
+  background-color: #fff;
+  color: #afb6bb;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* light chevrons (source: Font Awesome light chevron, 20px icon box) */
+.carousel-testimonial .carousel-testimonial-prev::before,
+.carousel-testimonial .carousel-testimonial-next::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid currentcolor;
+  border-right: 1.5px solid currentcolor;
+}
+
+.carousel-testimonial .carousel-testimonial-prev::before {
+  margin-left: 4px;
+  transform: rotate(-135deg);
+}
+
+.carousel-testimonial .carousel-testimonial-next::before {
+  margin-right: 4px;
+  transform: rotate(45deg);
+}
+
+/* source: native smooth scroll on prev/next; reduced motion jumps instantly */
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-testimonial .carousel-testimonial-slides {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (width >= 768px) {
+  .carousel-testimonial {
+    padding-bottom: 24px;
+  }
+
+  .section:has(.carousel-testimonial) .default-content-wrapper h2 {
+    max-width: calc(100% * 8 / 12);
+    margin-inline: auto;
+  }
+
+  .section:has(.carousel-testimonial) .default-content-wrapper:not(:last-child) {
+    margin-bottom: 40px;
+  }
+
+  .carousel-testimonial .carousel-testimonial-slides {
+    gap: 22px;
+    margin-top: -40px;
+    padding-top: 40px;
+  }
+
+  .carousel-testimonial .carousel-testimonial-slide {
+    flex-basis: 302px;
+    padding: 32px;
+    border-radius: 24px;
+  }
+
+  .carousel-testimonial .carousel-testimonial-controls {
+    justify-content: flex-end;
+  }
+}
+
+@media (width >= 1024px) {
+  .carousel-testimonial {
+    padding-bottom: 32px;
+  }
+
+  .section:has(.carousel-testimonial) .default-content-wrapper:not(:last-child) {
+    margin-bottom: 48px;
+  }
+
+  .carousel-testimonial .carousel-testimonial-slides {
+    margin-top: -48px;
+    padding-top: 48px;
+    padding-bottom: 24px;
+  }
+
+  .carousel-testimonial .carousel-testimonial-slide {
+    flex-basis: 629px;
+    padding: 40px 48px;
+    border-radius: 32px;
+  }
+
+  .carousel-testimonial .carousel-testimonial-body figure {
+    gap: 24px;
+  }
+
+  .carousel-testimonial .carousel-testimonial-body blockquote p {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .carousel-testimonial .carousel-testimonial-short blockquote p {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .carousel-testimonial .carousel-testimonial-body figcaption p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .carousel-testimonial .carousel-testimonial-controls {
+    margin-top: 24px;
+  }
+}
+
+/* source content container stops padding at 1441px; the fade then sits inside the row */
+@media (width >= 1441px) {
+  .carousel-testimonial {
+    --carousel-testimonial-fade-inset: 0px;
+  }
+}
+
+/* author line above the job title (source rhcl-person-info name: Noto Sans SemiBold) */
+.carousel-testimonial .carousel-testimonial-body figcaption strong {
+  font-weight: var(--brand-semibold-font-weight, 600);
+}
+
+/*
+ * three or fewer testimonials (source rhcl-block-scrolling-cards-collection with 3 cards):
+ * from 1024px the cards share the row (3 x ~400px, 24px apart, 32px padding) and the
+ * scroll controls hide themselves because nothing overflows. Larger sets keep the 629px carousel.
+ */
+@media (width >= 1024px) {
+  .carousel-testimonial:not(:has(.carousel-testimonial-slide:nth-child(4))) {
+    padding-bottom: 0;
+  }
+
+  .carousel-testimonial:not(:has(.carousel-testimonial-slide:nth-child(4))) .carousel-testimonial-slides {
+    gap: 24px;
+    padding-inline: 28px 3px;
+    mask-image: none;
+  }
+
+  .carousel-testimonial:not(:has(.carousel-testimonial-slide:nth-child(4))) .carousel-testimonial-slide {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 32px;
+  }
+}

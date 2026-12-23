@@ -1,0 +1,319 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.roberthalf.com/us/en"
+      ],
+      "representativeUrl": "https://www.roberthalf.com/us/en",
+      "description": "Robert Half US homepage: full-bleed hero, insights card scroller, stats, feature columns, specialized-talent tabs, testimonial carousel",
+      "blocks": [
+        {
+          "name": "hero-full-bleed",
+          "instances": [
+            "rhcl-block-full-width-hero"
+          ]
+        },
+        {
+          "name": "cards-scroller",
+          "instances": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper.rhcl__background--none rhcl-block-scrolling-cards-collection"
+          ]
+        },
+        {
+          "name": "cards-stats",
+          "instances": [
+            "rhcl-block-data-visualization"
+          ]
+        },
+        {
+          "name": "columns-features",
+          "instances": [
+            "rhcl-block-paired-content"
+          ]
+        },
+        {
+          "name": "tabs-media-right",
+          "instances": [
+            "rhcl-block-tabbed-content"
+          ]
+        },
+        {
+          "name": "carousel-testimonial",
+          "instances": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper:not(.rhcl__background--none) rhcl-block-scrolling-cards-collection"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "selector": [
+            ".aem-GridColumn:has(> rhcl-block-full-width-hero)"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-full-bleed"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "hiring-trends",
+          "name": "Hiring Trends and Insights",
+          "selector": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper.rhcl__background--none"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-scroller"
+          ],
+          "defaultContent": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper.rhcl__background--none rhcl-block-scrolling-cards-collection > h2"
+          ]
+        },
+        {
+          "id": "why-robert-half",
+          "name": "Why Robert Half",
+          "selector": [
+            ".aem-GridColumn:has(> rhcl-block-data-visualization)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-stats"
+          ],
+          "defaultContent": [
+            "rhcl-block-data-visualization > h2"
+          ]
+        },
+        {
+          "id": "why-features",
+          "name": "How we help",
+          "selector": [
+            ".aem-GridColumn:has(> rhcl-block-paired-content)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-features"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "specialized-talent",
+          "name": "Add Specialized Talent Across Your Organization",
+          "selector": [
+            ".experiencefragment:has(.cmp-experiencefragment--tcb)",
+            ".cmp-experiencefragment--tcb"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "tabs-media-right"
+          ],
+          "defaultContent": [
+            "rhcl-block-tabbed-content > h2"
+          ]
+        },
+        {
+          "id": "testimonials",
+          "name": "Explore Testimonials",
+          "selector": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper:not(.rhcl__background--none)"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-testimonial"
+          ],
+          "defaultContent": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper:not(.rhcl__background--none) rhcl-block-scrolling-cards-collection > h2"
+          ]
+        }
+      ],
+      "urlPattern": "/us/*"
+    },
+    {
+      "name": "find-jobs",
+      "urls": [
+        "https://www.roberthalf.com/us/en/find-jobs"
+      ],
+      "representativeUrl": "https://www.roberthalf.com/us/en/find-jobs",
+      "description": "Find Jobs landing page: job search hero, how-we-help steps, job link lists, testimonials, CTA cards, consulting promo, article scroller and FAQ",
+      "blocks": [
+        {
+          "name": "columns-job-search",
+          "instances": [
+            ".cmp-findjobsblock"
+          ]
+        },
+        {
+          "name": "columns-steps",
+          "instances": [
+            "rhcl-block-sequence"
+          ]
+        },
+        {
+          "name": "cards-link-list",
+          "instances": [
+            ".cmp-rhcl-stacking-cards-block-wrapper:has(rhcl-action-card) rhcl-block-stacking-cards"
+          ]
+        },
+        {
+          "name": "carousel-testimonial",
+          "instances": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper:has(.cardtestimonial) rhcl-block-scrolling-cards-collection"
+          ]
+        },
+        {
+          "name": "cards-contained",
+          "instances": [
+            ".cmp-rhcl-stacking-cards-block-wrapper:has(rhcl-content-card) rhcl-block-stacking-cards"
+          ]
+        },
+        {
+          "name": "columns-media-split",
+          "instances": [
+            "rhcl-block-paired-content"
+          ]
+        },
+        {
+          "name": "cards-scroller",
+          "instances": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper:has(.featuredcard) rhcl-block-scrolling-cards-collection"
+          ]
+        },
+        {
+          "name": "accordion-faq",
+          "instances": [
+            "rhcl-block-qa"
+          ]
+        }
+      ],
+      "urlPattern": "/us/en/*",
+      "sections": [
+        {
+          "id": "find-jobs-hero",
+          "name": "Find a job (job search + personalized matches)",
+          "selector": [
+            ".findjobsblock.aem-GridColumn",
+            ".aem-GridColumn:has(> .cmp-findjobsblock)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-job-search"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "how-we-help",
+          "name": "How We Help You Find a Job",
+          "selector": [
+            ".aem-GridColumn:has(rhcl-block-sequence):not(:has(.aem-GridColumn rhcl-block-sequence))"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-steps"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "explore-jobs",
+          "name": "Explore jobs by title, type and specialization",
+          "selector": [
+            ".cmp-rhcl-stacking-cards-block-wrapper:has(rhcl-action-card)"
+          ],
+          "style": "light-beige, curved-top, centered",
+          "blocks": [
+            "cards-link-list"
+          ],
+          "defaultContent": [
+            ".cmp-rhcl-stacking-cards-block-wrapper:has(rhcl-action-card) rhcl-block-stacking-cards > h2",
+            ".cmp-rhcl-stacking-cards-block-wrapper:has(rhcl-action-card) rhcl-block-stacking-cards > [slot=\"headline\"]",
+            ".cmp-rhcl-stacking-cards-block-wrapper:has(rhcl-action-card) rhcl-block-stacking-cards > [slot=\"copy\"]"
+          ]
+        },
+        {
+          "id": "job-alerts",
+          "name": "Get alerted about jobs",
+          "selector": [
+            ".aem-GridColumn:has(rhcl-block-centered-content):not(:has(.aem-GridColumn rhcl-block-centered-content))"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            "rhcl-block-centered-content"
+          ]
+        },
+        {
+          "id": "testimonials",
+          "name": "What our candidates have said",
+          "selector": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper:has(.cardtestimonial)"
+          ],
+          "style": "centered",
+          "blocks": [
+            "carousel-testimonial"
+          ],
+          "defaultContent": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper:has(.cardtestimonial) rhcl-block-scrolling-cards-collection > h2"
+          ]
+        },
+        {
+          "id": "explore-jobs-cta",
+          "name": "Explore jobs (action cards)",
+          "selector": [
+            ".cmp-rhcl-stacking-cards-block-wrapper:has(rhcl-content-card)"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-contained"
+          ],
+          "defaultContent": [
+            ".cmp-rhcl-stacking-cards-block-wrapper:has(rhcl-content-card) rhcl-block-stacking-cards > h2"
+          ]
+        },
+        {
+          "id": "consulting-career",
+          "name": "Build a rewarding consulting career with us",
+          "selector": [
+            ".aem-GridColumn:has(rhcl-block-paired-content):not(:has(.aem-GridColumn rhcl-block-paired-content))"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media-split"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "grow-learn",
+          "name": "Grow, learn and prepare",
+          "selector": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper:has(.featuredcard)"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-scroller"
+          ],
+          "defaultContent": [
+            ".cmp-rhcl-scrolling-cards-collection-block-wrapper:has(.featuredcard) rhcl-block-scrolling-cards-collection > h2"
+          ]
+        },
+        {
+          "id": "faq",
+          "name": "Frequently asked questions",
+          "selector": [
+            ".aem-GridColumn:has(rhcl-block-qa):not(:has(.aem-GridColumn rhcl-block-qa))"
+          ],
+          "style": "centered",
+          "blocks": [
+            "accordion-faq"
+          ],
+          "defaultContent": [
+            "rhcl-block-qa > h2"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "xwalk"
+  }
+}

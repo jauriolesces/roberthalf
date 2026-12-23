@@ -1,0 +1,20 @@
+{
+  "variantName": "columns-steps",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": "rhcl-block-sequence[variant=vertical]",
+    "purpose": "Image beside a heading, intro and a numbered list of steps joined by a dashed connector",
+    "description": "White band; large squircle photo (two women at laptop) on the left; right column: display H2, intro paragraph, then 4 numbered steps (teal number badge joined by a dashed vertical connector, step heading, paragraph). Fixed two-part side-by-side layout: image beside heading/intro and an ordered sequence of 4 numbered steps. Numbered sequence with connector line and intro heading; columns-features is icon+feature list without heading (below 80%)."
+  },
+  "contentPattern": {
+    "pattern": "one row, N cells; every row has the same cell count",
+    "structure": "One row, two cells: [image | H2, intro paragraph, then for each step an H3 followed by a paragraph]"
+  },
+  "contentStructure": "One row, two cells: [image | H2, intro paragraph, then for each step an H3 followed by a paragraph]",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Explain a process in ordered steps next to a photo. Numbers are derived from step order.",
+  "reuseGuidance": "Each H3 (or lower) heading in the text cell starts a new step; anything before the first step heading is the intro. Do not type numbers into the headings.",
+  "sourceUrl": "https://www.roberthalf.com/us/en/find-jobs"
+}

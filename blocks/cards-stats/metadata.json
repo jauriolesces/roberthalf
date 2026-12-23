@@ -1,0 +1,15 @@
+{
+  "variantName": "cards-stats",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": "rhcl-block-data-visualization > rhcl-content-card"
+  },
+  "contentPattern": "Repeating look-alike stat items without images; values kept as strong paragraphs, not headings.",
+  "contentStructure": "One row per stat: [image (leave empty) | rich text: bold value paragraph, caption paragraph].",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Image-less statistic callouts: a large value (strong paragraph, not a heading) with a short caption. On desktop the first stat sits on the left and the rest stack on the right, separated by a vertical rule.",
+  "reuseGuidance": "Use for numeric proof points (#1, 2 million +, 300+). Keep values as bold paragraphs so they do not break the heading outline.",
+  "sourceUrl": "https://www.roberthalf.com/us/en"
+}

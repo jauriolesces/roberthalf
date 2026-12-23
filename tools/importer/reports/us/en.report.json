@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.roberthalf.com/us/en",
+  "path": "us/en",
+  "timestamp": "2026-12-22T20:29:53.468Z",
+  "title": "Staffing, Recruitment & Job Search | Robert Half",
+  "template": "home",
+  "blocks": [
+    "hero-full-bleed",
+    "cards-scroller",
+    "cards-stats",
+    "columns-features",
+    "tabs-media-right",
+    "carousel-testimonial"
+  ],
+  "importScript": "6a3553c31d25"
+}

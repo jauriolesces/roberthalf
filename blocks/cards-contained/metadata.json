@@ -1,0 +1,20 @@
+{
+  "variantName": "cards-contained",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": "rhcl-block-stacking-cards[card-variant=contained-link-list] rhcl-content-card",
+    "purpose": "Bordered shadowed tiles with an icon, H3, short copy and a button",
+    "description": "White band; centered display H2; two bordered white tiles with drop shadow, each with a line icon (briefcase / file), H3, short copy and a pill button (primary dark \"Search jobs\", secondary outlined \"Upload resume\"). Left-aligned in a 3-col grid. Repeating look-alike tiles (icon, title, copy, CTA) in a wrapping grid. Bordered shadowed tiles with icon, H3, copy and button; wraps in grid, not scrolling."
+  },
+  "contentPattern": {
+    "pattern": "one row per card: [image | text]",
+    "structure": "One row per card: [icon image (or :icon-name: in the first text paragraph) | H3, paragraph, CTA link (bold = primary, italic = secondary)]"
+  },
+  "contentStructure": "One row per card: [icon image (or :icon-name: in the first text paragraph) | H3, paragraph, CTA link (bold = primary, italic = secondary)]",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Two or three action tiles in a wrapping grid. Buttons line up at the bottom of each tile.",
+  "reuseGuidance": "Use for call-to-action tiles. Icons can be an image or an EDS icon token such as :briefcase: or :file: (icons/briefcase.svg, icons/file.svg).",
+  "sourceUrl": "https://www.roberthalf.com/us/en/find-jobs"
+}

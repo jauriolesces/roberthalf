@@ -1,0 +1,20 @@
+{
+  "variantName": "columns-media-split",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": "rhcl-block-paired-content[variant=split][accent-variant=image-rounded]",
+    "purpose": "Rounded photo beside a heading, intro, checklist and button",
+    "description": "White band; rounded-corner photo (man at laptop) on the left (~55%); right: display H2, intro, checklist (teal check icons) of 2 items, outlined \"Learn more\" button. rhcl-block-paired-content variant=split layout=media-left accent-variant=image-rounded. Image side by side with text (heading, intro, checklist, CTA); fixed two-column layout. Same source component as columns-features (paired-content) but different variant: rounded photo + H2/intro/checklist/CTA vs illustration + icon feature list."
+  },
+  "contentPattern": {
+    "pattern": "one row, N cells; every row has the same cell count",
+    "structure": "One row, two cells: [image | H2, intro paragraph, bullet list (rendered as a checklist), CTA link]"
+  },
+  "contentStructure": "One row, two cells: [image | H2, intro paragraph, bullet list (rendered as a checklist), CTA link]",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Promotional split layout with a rounded image on the left and a text column with a checked list on the right. Stacks on mobile.",
+  "reuseGuidance": "Use for a single image + text pitch with a checklist. For an illustration beside an icon feature list use columns-features instead.",
+  "sourceUrl": "https://www.roberthalf.com/us/en/find-jobs"
+}

@@ -1,0 +1,296 @@
+/*
+ * Cards Scroller (source: RHCL scrolling-cards-collection, featured-content cards)
+ * Mobile-first; source breakpoints are 768px (tablet) and 1024px (desktop).
+ */
+
+/* section heading before the block (source: centered display1 in an 8-col group) */
+.section:has(.cards-scroller) .default-content-wrapper h2 {
+  text-align: center;
+}
+
+.cards-scroller {
+  /* how far the source edge fade reaches past the block (the page gutter) */
+  --cards-scroller-fade-inset: var(--section-gutter);
+
+  position: relative;
+  padding-bottom: 16px;
+}
+
+/* scroller: source pads the card row 71px left / 47px right inside the content box */
+.cards-scroller .cards-scroller-track {
+  display: flex;
+  gap: 24px;
+  margin: -16px 0 0;
+  padding: 16px 47px 16px 71px;
+  list-style: none;
+  overflow: auto hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  /* source: 80px edge fade measured from the viewport edge of the gutter */
+  mask-image: linear-gradient(
+    90deg,
+    transparent calc(-1 * var(--cards-scroller-fade-inset)),
+    #000 calc(80px - var(--cards-scroller-fade-inset)),
+    #000 calc(100% - 80px + var(--cards-scroller-fade-inset)),
+    transparent calc(100% + var(--cards-scroller-fade-inset))
+  );
+}
+
+.cards-scroller .cards-scroller-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-scroller .cards-scroller-track li {
+  position: relative;
+  display: flex;
+  flex: 0 0 279px;
+  flex-direction: column;
+  margin: 0;
+  cursor: pointer;
+}
+
+.cards-scroller .cards-scroller-card-image {
+  line-height: 0;
+}
+
+.cards-scroller .cards-scroller-card-image picture {
+  display: block;
+}
+
+.cards-scroller .cards-scroller-card-image img {
+  display: block;
+  width: 100%;
+  height: 136px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.cards-scroller .cards-scroller-card-image img.cards-scroller-img-pending {
+  opacity: 0;
+}
+
+/* source: 16px (24px desktop) content padding + the 8px gap after an empty eyebrow slot */
+.cards-scroller .cards-scroller-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+}
+
+.cards-scroller .cards-scroller-card-body h3,
+.cards-scroller .cards-scroller-card-body h4,
+.cards-scroller .cards-scroller-card-body p {
+  margin: 0;
+}
+
+.cards-scroller .cards-scroller-card-body h3,
+.cards-scroller .cards-scroller-card-body h4 {
+  color: var(--link-color);
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-s);
+  font-weight: var(--brand-subheading-font-weight);
+  line-height: 1.25;
+}
+
+.cards-scroller .cards-scroller-card-body p {
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+}
+
+.cards-scroller .cards-scroller-card-body a:any-link,
+.cards-scroller .cards-scroller-card-body a:visited {
+  color: var(--link-color);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.cards-scroller .cards-scroller-card-body a:hover {
+  background-color: transparent;
+}
+
+/* stretch the single title link across the card */
+.cards-scroller .cards-scroller-linked a[href]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* hover (source: image scale 1.015 + elevation-12 over 200ms, title underlines) */
+.cards-scroller .cards-scroller-track li:hover .cards-scroller-card-image img,
+.cards-scroller .cards-scroller-track li:focus-within .cards-scroller-card-image img {
+  transform: scale(1.015);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 10%), 0 8px 26px rgb(0 0 0 / 4%), 0 2px 35px rgb(0 0 0 / 2%);
+}
+
+.cards-scroller .cards-scroller-track li:hover .cards-scroller-card-body a:any-link,
+.cards-scroller .cards-scroller-track li:focus-within .cards-scroller-card-body a:any-link {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards-scroller .cards-scroller-card-image img {
+    transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+  }
+}
+
+/* prev / next controls (source: rhcl-scroll-controls, centered on mobile) */
+.cards-scroller .cards-scroller-controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px 47px 0 0;
+}
+
+.cards-scroller .cards-scroller-controls[hidden] {
+  display: none;
+}
+
+.cards-scroller .cards-scroller-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  border: 2px solid #033941;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #0b6e76;
+  cursor: pointer;
+}
+
+.cards-scroller .cards-scroller-controls button:hover {
+  background-color: rgb(3 57 65 / 8%);
+  color: #02282e;
+}
+
+.cards-scroller .cards-scroller-controls button:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -8px;
+  color: #02282e;
+}
+
+.cards-scroller .cards-scroller-controls button:disabled,
+.cards-scroller .cards-scroller-controls button:disabled:hover {
+  border-color: #e2e8eb;
+  background-color: #fff;
+  color: #afb6bb;
+  cursor: not-allowed;
+}
+
+/* light chevrons (source: Font Awesome light chevron, 20px icon box) */
+.cards-scroller .cards-scroller-prev::before,
+.cards-scroller .cards-scroller-next::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid currentcolor;
+  border-right: 1.5px solid currentcolor;
+}
+
+.cards-scroller .cards-scroller-prev::before {
+  margin-left: 4px;
+  transform: rotate(-135deg);
+}
+
+.cards-scroller .cards-scroller-next::before {
+  margin-right: 4px;
+  transform: rotate(45deg);
+}
+
+@media (width >= 768px) {
+  .cards-scroller {
+    padding-bottom: 24px;
+  }
+
+  .section:has(.cards-scroller) .default-content-wrapper h2 {
+    max-width: calc(100% * 8 / 12);
+    margin-inline: auto;
+  }
+
+  .section:has(.cards-scroller) .default-content-wrapper:not(:last-child) {
+    margin-bottom: 40px;
+  }
+
+  .cards-scroller .cards-scroller-track li {
+    flex-basis: 300px;
+  }
+
+  .cards-scroller .cards-scroller-card-image img {
+    height: 192px;
+    border-radius: 24px;
+  }
+
+  .cards-scroller .cards-scroller-controls {
+    justify-content: flex-end;
+  }
+}
+
+@media (width >= 1024px) {
+  .cards-scroller {
+    padding-bottom: 32px;
+  }
+
+  .section:has(.cards-scroller) .default-content-wrapper:not(:last-child) {
+    margin-bottom: 48px;
+  }
+
+  .cards-scroller .cards-scroller-track {
+    margin-top: -24px;
+    padding-block: 24px;
+  }
+
+  .cards-scroller .cards-scroller-track li {
+    flex-basis: 400px;
+  }
+
+  .cards-scroller .cards-scroller-card-image img {
+    height: 240px;
+  }
+
+  .cards-scroller .cards-scroller-card-body {
+    padding-top: 32px;
+  }
+
+  .cards-scroller .cards-scroller-controls {
+    margin-top: 24px;
+  }
+}
+
+/* source content container stops padding at 1441px; the fade then sits inside the row */
+@media (width >= 1441px) {
+  .cards-scroller {
+    --cards-scroller-fade-inset: 0px;
+  }
+}
+
+/*
+ * optional eyebrow above the card title (source rhcl-heading eyebrow: Noto Sans SemiBold,
+ * uppercase, 4% tracking, #4e5257, 12/14.4px; 14/16.8px from 1024px; 10px above the title)
+ */
+.cards-scroller .cards-scroller-card-body > p:first-child:has(+ h3) {
+  /* 10px to the title = this margin + the card body's 8px flex gap */
+  margin: 0 0 2px;
+  color: var(--brand-text-secondary-color);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cards-scroller .cards-scroller-card-body > p:first-child + h3 {
+  margin-top: 0;
+}
+
+@media (width >= 1024px) {
+  .cards-scroller .cards-scroller-card-body > p:first-child:has(+ h3) {
+    font-size: 14px;
+  }
+}

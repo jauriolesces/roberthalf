@@ -11,48 +11,47 @@
       "accordion",
       "action-button",
       "button",
+      "button",
       "cards",
       "carousel",
       "columns",
       "contentfragment",
       "download-list",
+      "dm-asset",
       "dm-template",
-      "dynamic-media-image",
-      "dynamic-media-video",
+      "embed-adaptive-form",
+      "find-a-doctor",
+      "forex",
+      "form",
       "fragment",
       "hero",
       "image",
       "promotion",
       "quote",
+      "search",
+      "separator",
+      "tabs",
       "teaser",
       "text",
       "title",
       "title-block",
       "video",
-      "search",
-      "separator",
-      "tabs",
-      "form",
-      "forex",
-      "embed-adaptive-form",
-      "find-a-doctor",
-      "fragment-list"
-    ]
-  },
-  {
-    "id": "accordion",
-    "components": [
-      "accordion-item"
+      "hero-full-bleed",
+      "cards-scroller",
+      "cards-stats",
+      "columns-features",
+      "tabs-media-right",
+      "carousel-testimonial",
+      "columns-job-search",
+      "columns-steps",
+      "cards-link-list",
+      "cards-contained",
+      "columns-media-split",
+      "accordion-faq"
     ]
   },
   {
     "id": "cards",
-    "components": [
-      "card"
-    ]
-  },
-  {
-    "id": "carousel",
     "components": [
       "card"
     ]
@@ -67,12 +66,91 @@
     "id": "column",
     "components": [
       "button",
+      "dm-asset",
+      "dm-template",
       "image",
       "text",
       "title",
       "title-block",
-      "video",
-      "dynamic-media-video"
+      "video"
+    ]
+  },
+  {
+    "id": "cards-scroller",
+    "components": [
+      "cards-scroller-card"
+    ]
+  },
+  {
+    "id": "cards-stats",
+    "components": [
+      "cards-stats-card"
+    ]
+  },
+  {
+    "id": "columns-features",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "tabs-media-right",
+    "components": [
+      "tabs-media-right-item"
+    ]
+  },
+  {
+    "id": "carousel-testimonial",
+    "components": [
+      "carousel-testimonial-slide"
+    ]
+  },
+  {
+    "id": "columns-job-search",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-steps",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-media-split",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "cards-link-list",
+    "components": [
+      "cards-link-list-card"
+    ]
+  },
+  {
+    "id": "cards-contained",
+    "components": [
+      "cards-contained-card"
+    ]
+  },
+  {
+    "id": "accordion-faq",
+    "components": [
+      "accordion-faq-item"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
+    ]
+  },
+  {
+    "id": "carousel",
+    "components": [
+      "card"
     ]
   },
   {

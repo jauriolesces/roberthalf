@@ -1,0 +1,75 @@
+/*
+ * Cards Link List (source: rhcl-block-stacking-cards card-variant hyperlink-list,
+ * rhcl-action-card variant=hyperlink-list).
+ * 1 column < 768px, 2 columns >= 768px (odd last card centred), 3 columns >= 1024px.
+ * Row gap 32/40/48px, column gutter 24px (source col padding 12px).
+ * Links use the global main a rules (teal #0b6e76 underline offset 4px, hover #e1f3f5 fill,
+ * visited/pressed colours, focus ring) which match the source rhcl hyperlink styles.
+ */
+.cards-link-list .cards-link-list-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--brand-default-content-gap) 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-link-list .cards-link-list-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.cards-link-list .cards-link-list-card-image {
+  margin-bottom: 16px;
+  line-height: 0;
+}
+
+.cards-link-list .cards-link-list-card-image img {
+  width: 100%;
+  height: auto;
+}
+
+/* source: rhcl-heading h5 (Noto Sans SemiBold 18px/22.5px, 22px/27.5px from 1024px) */
+.cards-link-list .cards-link-list-title {
+  margin: 0 0 16px;
+  color: var(--brand-text-color);
+  font-size: var(--brand-body-font-size-l);
+  font-weight: var(--brand-subheading-font-weight);
+  line-height: 1.25;
+}
+
+.cards-link-list .cards-link-list-title strong,
+.cards-link-list .cards-link-list-title b {
+  font-weight: inherit;
+}
+
+/* source: rhcl-list-base column list, disc bullets, 9px margin + 27px padding, 8px gap */
+.cards-link-list .cards-link-list-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 36px;
+  list-style-type: disc;
+}
+
+.cards-link-list .cards-link-list-links li {
+  margin: 0;
+  color: var(--brand-text-color);
+  list-style-type: disc;
+}
+
+@media (width >= 768px) {
+  .cards-link-list .cards-link-list-card {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media (width >= 1024px) {
+  .cards-link-list .cards-link-list-card {
+    flex-basis: calc((100% - 48px) / 3);
+  }
+}

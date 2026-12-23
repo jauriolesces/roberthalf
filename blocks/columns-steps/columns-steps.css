@@ -1,0 +1,237 @@
+/*
+ * Columns Steps (source: rhcl-block-sequence variant vertical).
+ * Source breakpoints: < 768px stacked (image centred above the text);
+ * >= 768px image column (1/3) beside heading + numbered steps (2/3);
+ * >= 1024px larger accent, type and spacing.
+ */
+.columns-steps {
+  /* source rhcl-squircle clipPath (objectBoundingBox) */
+  --columns-steps-squircle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath d='M0.001,0.501 C0.001,0.389,0.004,0.302,0.016,0.234 C0.028,0.166,0.049,0.117,0.083,0.083 C0.117,0.049,0.166,0.028,0.234,0.016 C0.302,0.004,0.389,0.001,0.501,0.001 C0.613,0.001,0.7,0.004,0.768,0.016 C0.836,0.028,0.884,0.049,0.919,0.083 C0.953,0.117,0.974,0.166,0.985,0.234 C0.997,0.302,1,0.389,1,0.501 C1,0.613,0.997,0.7,0.985,0.768 C0.974,0.836,0.953,0.884,0.919,0.919 C0.884,0.953,0.836,0.974,0.768,0.985 C0.7,0.997,0.613,1,0.501,1 C0.389,1,0.302,0.997,0.234,0.985 C0.166,0.974,0.117,0.953,0.083,0.919 C0.049,0.884,0.028,0.836,0.016,0.768 C0.004,0.7,0.001,0.613,0.001,0.501'/%3E%3C/svg%3E");
+
+  /* accent collection (source --accent-collection-* / --accent-size-* / --accent-position-*) */
+  --columns-steps-media-width: 288px;
+  --columns-steps-media-height: 312px;
+  --columns-steps-image-size: 288px;
+  --columns-steps-image-right: 0px;
+  --columns-steps-shape-size: 264px;
+  --columns-steps-shape-top: 48px;
+  --columns-steps-shape-right: -24px;
+
+  /* step number squircle */
+  --columns-steps-number-size: 48px;
+  --columns-steps-number-offset: 0px;
+  --columns-steps-title-indent: 74px;
+  --columns-steps-copy-indent: 76px;
+  --columns-steps-connector-color: var(--brand-secondary-label-color);
+}
+
+.columns-steps .columns-steps-row {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.columns-steps .columns-steps-row > div {
+  min-width: 0;
+}
+
+/* squircle photo over a gradient squircle */
+.columns-steps .columns-steps-media {
+  position: relative;
+  width: var(--columns-steps-media-width);
+  max-width: 100%;
+  height: var(--columns-steps-media-height);
+  margin-inline: auto;
+  line-height: 0;
+}
+
+.columns-steps .columns-steps-media::before {
+  content: '';
+  position: absolute;
+  top: var(--columns-steps-shape-top);
+  right: var(--columns-steps-shape-right);
+  width: var(--columns-steps-shape-size);
+  height: var(--columns-steps-shape-size);
+  background-image: linear-gradient(rgb(225 221 215 / 40%) 0%, rgb(242 241 238 / 40%) 100%);
+  mask: var(--columns-steps-squircle) center / 100% 100% no-repeat;
+}
+
+.columns-steps .columns-steps-media p {
+  margin: 0;
+}
+
+.columns-steps .columns-steps-media picture {
+  position: absolute;
+  top: 0;
+  right: var(--columns-steps-image-right);
+  display: block;
+  width: var(--columns-steps-image-size);
+  height: var(--columns-steps-image-size);
+  filter:
+    drop-shadow(rgb(0 0 0 / 11%) 0 5px 20px)
+    drop-shadow(rgb(0 0 0 / 4%) 0 10px 34px)
+    drop-shadow(rgb(0 0 0 / 2%) 0 4px 45px);
+}
+
+.columns-steps .columns-steps-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask: var(--columns-steps-squircle) center / 100% 100% no-repeat;
+}
+
+/* heading + intro, then the steps */
+.columns-steps .columns-steps-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.columns-steps .columns-steps-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 840px;
+}
+
+.columns-steps .columns-steps-intro h2,
+.columns-steps .columns-steps-intro p {
+  margin: 0;
+}
+
+.columns-steps .columns-steps-intro p {
+  font-size: var(--brand-body-font-size-l);
+  line-height: var(--brand-body-line-height);
+}
+
+/* numbered steps joined by a dashed connector */
+.columns-steps .columns-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns-steps .columns-steps-step {
+  position: relative;
+}
+
+.columns-steps .columns-steps-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--columns-steps-number-size) / 2 + var(--columns-steps-number-offset));
+  bottom: -24px;
+  left: calc(var(--columns-steps-number-size) / 2 - 1px);
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--columns-steps-connector-color) 0 5px,
+    transparent 5px 10px
+  );
+}
+
+.columns-steps .columns-steps-number {
+  position: absolute;
+  top: var(--columns-steps-number-offset);
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--columns-steps-number-size);
+  height: var(--columns-steps-number-size);
+  background-color: var(--brand-secondary-label-color);
+  color: var(--brand-light-text-color);
+  font-family: var(--brand-heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: var(--brand-heading-font-weight);
+  line-height: var(--brand-heading-line-height);
+  mask: var(--columns-steps-squircle) center / 100% 100% no-repeat;
+}
+
+.columns-steps .columns-steps-step-title {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 0 0 16px;
+  padding-left: var(--columns-steps-title-indent);
+}
+
+.columns-steps .columns-steps-step-body p {
+  margin: 0;
+  padding-left: var(--columns-steps-copy-indent);
+}
+
+@media (width >= 768px) {
+  .columns-steps {
+    --columns-steps-media-width: auto;
+    --columns-steps-media-height: 288px;
+    --columns-steps-image-right: 16px;
+    --columns-steps-shape-top: -24px;
+    --columns-steps-shape-right: 0px;
+    --columns-steps-title-indent: 80px;
+    --columns-steps-copy-indent: 83px;
+  }
+
+  /* source col-md-4 / col-md-8 with 24px gutters */
+  .columns-steps .columns-steps-row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .columns-steps .columns-steps-media {
+    flex: 0 0 calc((100% + 24px) / 3 - 24px);
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .columns-steps .columns-steps-content {
+    flex: 1 1 0;
+    gap: 40px;
+  }
+}
+
+@media (width >= 1024px) {
+  .columns-steps {
+    --columns-steps-media-height: 484px;
+    --columns-steps-image-size: 408px;
+    --columns-steps-image-right: 32px;
+    --columns-steps-shape-size: 305px;
+    --columns-steps-shape-top: -30px;
+    --columns-steps-shape-right: 95px;
+    --columns-steps-number-size: 56px;
+    --columns-steps-number-offset: -4px;
+  }
+
+  .columns-steps .columns-steps-content {
+    gap: 48px;
+  }
+
+  .columns-steps .columns-steps-intro {
+    gap: 24px;
+  }
+}
+
+/*
+ * section rhythm: the source rhcl-block-sequence pads itself 72/80/96px (mobile/tablet/desktop)
+ * and leaves a 72px empty band under the steps on desktop.
+ */
+main > .section:has(> .columns-steps-wrapper:only-child) {
+  padding-block: 72px;
+}
+
+@media (width >= 768px) {
+  main > .section:has(> .columns-steps-wrapper:only-child) {
+    padding-block: 80px;
+  }
+}
+
+@media (width >= 1024px) {
+  main > .section:has(> .columns-steps-wrapper:only-child) {
+    padding-block: 96px 168px;
+  }
+}

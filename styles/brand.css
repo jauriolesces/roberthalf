@@ -1,0 +1,121 @@
+/*
+ * Robert Half brand tokens.
+ * Extracted from https://www.roberthalf.com/us/en computed styles (RHCL design system v56).
+ * Mobile-first: base values < 768px, then 768px (tablet) and 1024px (desktop),
+ * matching the source typography/spacing breakpoints.
+ */
+
+:root {
+  /* fonts (source: Noto Sans Display Light / Noto Sans Regular, Medium, SemiBold, Bold) */
+  --brand-heading-font-family: 'Noto Sans Display', noto-sans-display-fallback, 'Noto Sans', sans-serif;
+  --brand-body-font-family: 'Noto Sans', noto-sans-fallback, sans-serif;
+  --brand-heading-font-weight: 300;
+  --brand-subheading-font-weight: 600;
+  --brand-body-font-weight: 400;
+  --brand-medium-font-weight: 500;
+  --brand-bold-font-weight: 700;
+
+  /* colors */
+  --brand-background-color: #fff;
+  --brand-text-color: #151a1e;
+  --brand-text-secondary-color: #4e5257;
+  --brand-light-text-color: #fff;
+  --brand-link-color: #0b6e76;
+  --brand-link-hover-color: #0b6e76;
+  --brand-link-hover-background-color: #e1f3f5;
+  --brand-link-visited-color: #076d8f;
+  --brand-link-pressed-color: #033941;
+  --brand-focus-color: #57b8d9;
+  --brand-theme-color: #c03;
+  --brand-theme-hover-color: #a60029;
+  --brand-theme-pressed-color: #800020;
+  --brand-secondary-fill-color: #e1f3f5;
+  --brand-secondary-fill-hover-color: #c5e9eb;
+  --brand-secondary-fill-pressed-color: #7ab9bf;
+  --brand-secondary-label-color: #033941;
+  --brand-pressed-outline-color: rgb(255 255 255 / 8%);
+  --brand-light-color: #f1f5f8;
+  --brand-beige-color: #f2f1ee;
+
+  /* light-theme buttons (source rhcl-button theme=light primary fill / hover) */
+  --brand-dark-teal-color: #033941;
+  --brand-dark-teal-hover-color: #02282e;
+
+  /* curved section edge (source rhcl-background variant curve-center: 35px, 48px from 1024px) */
+  --brand-curve-height: 35px;
+  --brand-dark-color: #151a1e;
+
+  /* elevation (source --rhcl-elevation--box-8 / box-16) */
+  --brand-elevation-8: 0 2px 8px rgb(0 0 0 / 8%), 0 3px 11px rgb(0 0 0 / 4%), 0 2px 16px rgb(0 0 0 / 3%);
+  --brand-elevation-16: 0 3px 12px rgb(0 0 0 / 9%), 0 4px 19px rgb(0 0 0 / 4%), 0 2px 26px rgb(0 0 0 / 2%);
+
+  /* heading sizes: h1 = display0, h2 = display1, h3 = display3, h4 = display4, h5 = display5, h6 = display8 */
+  --brand-heading-font-size-xxl: 34px;
+  --brand-heading-font-size-xl: 34px;
+  --brand-heading-font-size-l: 28px;
+  --brand-heading-font-size-m: 22px;
+  --brand-heading-font-size-s: 18px;
+  --brand-heading-font-size-xs: 16px;
+  --brand-heading-line-height: 1.2;
+
+  /* body sizes: m = body1, s = body2, xs = body3, l = body0 (lead) */
+  --brand-body-font-size-l: 18px;
+  --brand-body-font-size-m: 16px;
+  --brand-body-font-size-s: 14px;
+  --brand-body-font-size-xs: 12px;
+  --brand-body-line-height: 1.5;
+
+  /* buttons */
+  --brand-button-font-size: 14px;
+  --brand-button-line-height: 16px;
+  --brand-button-padding: 16px 48px;
+  --brand-button-radius: 80px;
+  --brand-text-button-font-size: 16px;
+
+  /* layout / spacing */
+  --brand-content-max-width: 1280px;
+  --brand-section-gutter: 24px;
+  --brand-section-padding: 40px;
+  --brand-default-content-gap: 32px;
+  --brand-panel-padding: 24px 24px 0;
+  --brand-panel-radius: 0;
+}
+
+@media (width >= 768px) {
+  :root {
+    --brand-heading-font-size-xxl: 56px;
+    --brand-heading-font-size-xl: 42px;
+    --brand-button-font-size: 16px;
+    --brand-button-line-height: 24px;
+    --brand-button-padding: 16px 56px;
+    --brand-section-gutter: 48px;
+    --brand-section-padding: 56px;
+    --brand-default-content-gap: 40px;
+    --brand-panel-padding: 40px 48px 0;
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    --brand-heading-font-size-xxl: 68px;
+    --brand-heading-font-size-xl: 56px;
+    --brand-heading-font-size-l: 34px;
+    --brand-heading-font-size-m: 28px;
+    --brand-heading-font-size-s: 22px;
+    --brand-heading-font-size-xs: 18px;
+    --brand-body-font-size-l: 22px;
+    --brand-body-font-size-m: 18px;
+    --brand-body-font-size-s: 16px;
+    --brand-body-font-size-xs: 14px;
+    --brand-button-font-size: 18px;
+    --brand-button-line-height: 24px;
+    --brand-button-padding: 24px 64px;
+    --brand-text-button-font-size: 18px;
+    --brand-section-gutter: 80px;
+    --brand-section-padding: 64px;
+    --brand-curve-height: 48px;
+    --brand-default-content-gap: 48px;
+    --brand-panel-padding: 64px 64px 0;
+    --brand-panel-radius: 32px;
+  }
+}

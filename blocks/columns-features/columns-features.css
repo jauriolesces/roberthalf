@@ -1,0 +1,156 @@
+/*
+ * Columns Features (source: rhcl-block-paired-content, variant split, media-left).
+ * Mobile < 768px: stacked; 768px: 50/50 split; 1024px: desktop spacing.
+ * Section padding/gutters come from main > .section (40/56/64px, 24/48/80px).
+ */
+.columns-features .columns-features-row {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.columns-features .columns-features-row > div {
+  min-width: 0;
+}
+
+/* illustration */
+.columns-features .columns-features-media {
+  line-height: 0;
+}
+
+.columns-features .columns-features-media p {
+  margin: 0;
+}
+
+.columns-features .columns-features-media picture {
+  display: block;
+}
+
+/* source rendition is 720x558; crop any letterboxing the DM width param adds */
+.columns-features .columns-features-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 558;
+  object-fit: cover;
+}
+
+/* feature list (source: rhcl-content-card variant icon) */
+.columns-features .columns-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.columns-features .columns-features-item {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.columns-features .columns-features-item-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  line-height: 0;
+}
+
+.columns-features .columns-features-item-icon p {
+  margin: 0;
+}
+
+.columns-features .columns-features-item-icon img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+/*
+ * Decorative placeholder for the source's 48px line icon (icon-font glyphs
+ * were not importable). Keeps the source icon column and rhythm.
+ */
+.columns-features .columns-features-item:not(.has-icon)::before {
+  content: '';
+  flex: 0 0 48px;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  border: 6px solid transparent;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--text-color);
+}
+
+.columns-features .columns-features-item-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* source typography: display5 headline, body2 copy */
+.columns-features .columns-features-item-text h2,
+.columns-features .columns-features-item-text h3,
+.columns-features .columns-features-item-text h4,
+.columns-features .columns-features-item-text h5,
+.columns-features .columns-features-item-text h6 {
+  margin: 0 0 16px;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-s);
+  font-weight: var(--brand-subheading-font-weight);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.columns-features .columns-features-item-text p {
+  margin: 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+}
+
+@media (width >= 768px) {
+  .columns-features .columns-features-row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .columns-features .columns-features-row > div {
+    flex: 0 0 50%;
+  }
+
+  .columns-features .columns-features-media img {
+    width: 324px;
+    max-width: 100%;
+    margin-left: auto;
+  }
+
+  .columns-features .columns-features-content {
+    padding-left: 24px;
+  }
+
+  .columns-features .columns-features-list {
+    padding-top: 40px;
+    margin-bottom: 24px;
+  }
+
+  .columns-features .columns-features-item {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+@media (width >= 1024px) {
+  /* source accent image is 628px wide, right-aligned, bleeding 68px left of its column */
+  .columns-features .columns-features-media img {
+    width: min(628px, calc(100% + 68px));
+    max-width: none;
+    margin-left: calc(100% - min(628px, calc(100% + 68px)));
+  }
+
+  .columns-features .columns-features-list {
+    gap: 24px;
+    padding-top: 48px;
+    margin-bottom: 32px;
+  }
+}

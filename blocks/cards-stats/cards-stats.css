@@ -1,0 +1,116 @@
+/*
+ * Cards Stats (source: rhcl-block-data-visualization, variant data-callout).
+ * Breakpoints follow the source: < 768px stacked, 768px two columns, 1024px desktop sizes.
+ */
+.cards-stats .cards-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the lead stat (source spotlight card) sits 32px above the highlight stats */
+.cards-stats .cards-stats-item:first-child {
+  margin-bottom: 16px;
+}
+
+/* highlight stats: 4px grey rule on the left */
+.cards-stats .cards-stats-item:not(:first-child) {
+  padding-left: 24px;
+  border-left: 4px solid #e2e8eb;
+}
+
+.cards-stats .cards-stats-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cards-stats .cards-stats-body p {
+  margin: 0;
+}
+
+.cards-stats .cards-stats-value {
+  color: var(--brand-theme-color);
+  font-family: var(--brand-body-font-family);
+  font-size: 32px;
+  font-weight: var(--brand-medium-font-weight);
+  line-height: 1.2;
+}
+
+.cards-stats .cards-stats-item:first-child .cards-stats-value {
+  font-size: 40px;
+  font-weight: var(--brand-subheading-font-weight);
+}
+
+.cards-stats .cards-stats-value strong {
+  font-weight: inherit;
+}
+
+.cards-stats .cards-stats-caption {
+  color: var(--brand-text-secondary-color);
+  font-family: var(--brand-body-font-family);
+  font-size: var(--brand-body-font-size-m);
+  font-weight: var(--brand-body-font-weight);
+  line-height: 1.5;
+}
+
+@media (width >= 768px) {
+  /* lead stat in the left column, the rest stacked in the right column */
+  .cards-stats .cards-stats-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    align-items: start;
+  }
+
+  .cards-stats .cards-stats-item:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    margin-bottom: 0;
+  }
+
+  .cards-stats .cards-stats-item:not(:first-child) {
+    grid-column: 2;
+  }
+
+  .cards-stats .cards-stats-item:not(:first-child, :last-child) {
+    margin-bottom: 24px;
+  }
+
+  .cards-stats .cards-stats-list:has(> .cards-stats-item:only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-stats .cards-stats-value {
+    font-size: 40px;
+  }
+
+  .cards-stats .cards-stats-item:first-child .cards-stats-value {
+    font-size: 48px;
+  }
+}
+
+@media (width >= 1024px) {
+  .cards-stats .cards-stats-item:not(:first-child) {
+    padding-left: 32px;
+  }
+
+  .cards-stats .cards-stats-item:not(:first-child, :last-child) {
+    margin-bottom: 32px;
+  }
+
+  .cards-stats .cards-stats-body {
+    gap: 24px;
+  }
+
+  .cards-stats .cards-stats-value {
+    font-size: 42px;
+  }
+
+  .cards-stats .cards-stats-item:first-child .cards-stats-value {
+    font-size: 64px;
+  }
+}

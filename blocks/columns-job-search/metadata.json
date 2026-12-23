@@ -1,0 +1,20 @@
+{
+  "variantName": "columns-job-search",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "selector": ".cmp-findjobsblock",
+    "purpose": "Two columns separated by an \"or\" divider: a job search form (keyword + location with autocomplete, submit button, View all jobs link) and a personalized-matches panel with a 4-step vertical stepper",
+    "description": "White band with decorative gradient squircle accents (rhcl-accent-collection, aria-hidden) top-right and bottom-left. Three-column grid on desktop (2fr | \"or\" divider | 1fr): left = display H1, intro, stacked job-search form (keyword field, location field with autocomplete, dark \"Search jobs\" button, \"View all jobs\" link); centre = vertical rule with \"or\"; right = H2 \"Get personalized job matches\", copy, 4-step vertical stepper with icons, outlined \"Upload resume\" button. Stacks on mobile. Side-by-side fixed layout (search column vs personalized-matches column) containing an interactive job-search widget; never wraps. Search form + matches panel; no existing columns variant has an interactive widget."
+  },
+  "contentPattern": {
+    "pattern": "one row, N cells; every row has the same cell count",
+    "structure": "One row, two cells: [H1, intro paragraph, short paragraph = submit button label, \"View all jobs\" link | H2, paragraph, bullet list of steps, CTA link]"
+  },
+  "contentStructure": "One row, two cells: [H1, intro paragraph, short paragraph = submit button label, \"View all jobs\" link | H2, paragraph, bullet list of steps, CTA link]",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Page-top job search: the block JS renders the keyword and location inputs and redirects to /us/en/jobs/:location/:title on submit. The right column is static authored content; its first list renders as a vertical stepper.",
+  "reuseGuidance": "Use where a job search entry point sits beside a secondary action. The submit label is the last short plain paragraph in the search column; the redirect base comes from the \"View all jobs\" link when it points at a /jobs listing (otherwise /us/en/jobs). Placeholders, labels and the autocomplete endpoint are constants in CONFIG at the top of columns-job-search.js.",
+  "sourceUrl": "https://www.roberthalf.com/us/en/find-jobs"
+}

@@ -7,3 +7,7 @@ helix-importer-ui
 .DS_Store
 *.bak
 .idea
+
+migration-work/footer-validation/
+
+migration-work/navigation-validation/
