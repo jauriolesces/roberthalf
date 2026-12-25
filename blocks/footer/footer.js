@@ -15,19 +15,19 @@
  * This file only builds layout shells and controls around that content.
  */
 
+import { fetchSiteFragment } from '../../scripts/scripts.js';
+
 const BACK_TO_TOP_THRESHOLD_PX = 1500;
 const CONSENT_SETTINGS_HASH = '#cookie-settings';
 const DESKTOP_MEDIA = '(width >= 900px)';
 
 /**
- * Fetches the footer fragment. Metadata-independent: /content first (local preview),
- * then the site root (DA/EDS).
+ * Fetches the footer fragment (see getFragmentPaths for the lookup order).
  * @returns {Promise<HTMLElement[]>} top-level section divs
  */
 async function fetchFooterSections() {
-  let resp = await fetch('/content/footer.plain.html');
-  if (!resp.ok) resp = await fetch('/footer.plain.html');
-  if (!resp.ok) return [];
+  const resp = await fetchSiteFragment('footer');
+  if (!resp) return [];
   const html = await resp.text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
   doc.querySelectorAll('img[src]').forEach((img) => {
@@ -110,6 +110,16 @@ function buildLinkColumns(section) {
 function buildBrand(section) {
   const link = section.querySelector('a');
   if (!link) return null;
+  if (!link.querySelector('img')) {
+    // AEM author drops images placed inside a link: fall back to the bundled monogram
+    const img = createElement('img');
+    img.src = `${window.hlx.codeBasePath}/icons/footer-rh-monogram.svg`;
+    img.alt = link.textContent.trim() || 'Robert Half';
+    img.width = 47;
+    img.height = 32;
+    img.loading = 'lazy';
+    link.replaceChildren(img);
+  }
   link.classList.add('footer-brand-link');
   return createElement('div', 'footer-brand', [link]);
 }

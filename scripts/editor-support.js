@@ -9,8 +9,7 @@ import {
   loadSections,
 } from './aem.js';
 import { decorateRichtext } from './editor-support-rte.js';
-import { decorateMain, decorateDMImages} from './scripts.js';
-
+import { decorateMain, decorateDMImages, applyColumnsVariants } from './scripts.js';
 
 async function applyChanges(event) {
   // redecorate default content and blocks on patches (in the properties rail)
@@ -56,6 +55,7 @@ async function applyChanges(event) {
         block.insertAdjacentElement('afterend', newBlock);
         decorateButtons(newBlock);
         decorateIcons(newBlock);
+        applyColumnsVariants(newBlock);
         decorateBlock(newBlock);
         decorateRichtext(newBlock);
         await decorateDMImages(newBlock);
@@ -77,6 +77,7 @@ async function applyChanges(event) {
           decorateIcons(newSection);
           decorateRichtext(newSection);
           decorateSections(parentElement);
+          applyColumnsVariants(parentElement);
           decorateBlocks(parentElement);
           await decorateDMImages(newSection);
           await loadSections(parentElement);

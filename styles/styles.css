@@ -464,6 +464,11 @@ main a:active {
   color: var(--link-pressed-color);
 }
 
+/* AEM author leaves an empty paragraph at the start of block richtext: keep it out of the layout */
+main .block p:empty {
+  display: none;
+}
+
 /* buttons: EDS reset */
 main .button-container {
   display: inline;
@@ -653,6 +658,12 @@ main > .section {
   min-height: 50px;
 }
 
+/* an empty section (e.g. left by page metadata on AEM author) takes no space */
+main > .section:not(:has(> *)) {
+  padding: 0;
+  min-height: 0;
+}
+
 main > .section > div {
   max-width: calc(var(--content-max-width) + (2 * var(--section-gutter)));
   margin: auto;
@@ -786,7 +797,7 @@ main > .section.centered > .default-content-wrapper {
 }
 
 /* intro copy under a centred headline (source rhcl-typography body0: 18/27px, 22/33px from 1024px) */
-main > .section.centered > .default-content-wrapper > p:not(.button-container) {
+main > .section.centered > :is(.default-content-wrapper, .default-content-wrapper .prosemirror-editor) > p:not(.button-container) {
   font-size: var(--brand-body-font-size-l);
   line-height: 1.5;
 }

@@ -227,6 +227,35 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      },
+      {
+        "component": "select",
+        "name": "classes",
+        "value": "",
+        "label": "Style",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Features",
+            "value": "features"
+          },
+          {
+            "name": "Job search",
+            "value": "job-search"
+          },
+          {
+            "name": "Steps",
+            "value": "steps"
+          },
+          {
+            "name": "Media split",
+            "value": "media-split"
+          }
+        ]
       }
     ]
   },
@@ -669,6 +698,35 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      },
+      {
+        "component": "select",
+        "name": "classes",
+        "value": "",
+        "label": "Style",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Features",
+            "value": "features"
+          },
+          {
+            "name": "Job search",
+            "value": "job-search"
+          },
+          {
+            "name": "Steps",
+            "value": "steps"
+          },
+          {
+            "name": "Media split",
+            "value": "media-split"
+          }
+        ]
       }
     ]
   },

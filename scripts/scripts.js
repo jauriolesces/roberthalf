@@ -391,6 +391,92 @@ export function moveInstrumentation(from, to) {
 }
 
 /**
+ * Candidate paths (no extension) of a site-wide fragment such as nav or footer, in order:
+ * the page's own metadata, the site root on AEM author (code served from
+ * /content/<site>.resource, content from /content/<site>), local preview (/content),
+ * then the Edge Delivery site root.
+ * @param {string} name fragment name, e.g. 'nav'
+ * @returns {string[]}
+ */
+export function getFragmentPaths(name) {
+  const paths = [];
+  const meta = getMetadata(name);
+  if (meta) paths.push(new URL(meta, window.location).pathname.replace(/(\.plain)?\.html$/, ''));
+  const base = window.hlx?.codeBasePath || '';
+  if (base.endsWith('.resource')) paths.push(`${base.slice(0, -'.resource'.length)}/${name}`);
+  paths.push(`/content/${name}`, `/${name}`);
+  return [...new Set(paths)];
+}
+
+/**
+ * Fetches the first available .plain.html of a site-wide fragment.
+ * @param {string} name fragment name, e.g. 'nav'
+ * @returns {Promise<Response|null>}
+ */
+export async function fetchSiteFragment(name) {
+  // eslint-disable-next-line no-restricted-syntax
+  for (const path of getFragmentPaths(name)) {
+    // eslint-disable-next-line no-await-in-loop
+    const resp = await fetch(`${path}.plain.html`);
+    if (resp.ok) return resp;
+  }
+  return null;
+}
+
+/**
+ * Turns heading text that holds an escaped link (<a href="...">Label</a>) back into a link.
+ * AEM author stores headings as plain title text, so a linked heading arrives escaped.
+ * @param {Element} root
+ */
+export function restoreEscapedHeadingLinks(root) {
+  root.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((heading) => {
+    if (heading.querySelector('a')) return;
+    const text = heading.textContent.trim();
+    if (!/^<a\s[^>]*href=[\s\S]*<\/a>$/i.test(text)) return;
+    // inert parse: only the href and the label text are copied over
+    const source = new DOMParser().parseFromString(text, 'text/html').querySelector('a[href]');
+    if (!source) return;
+    const url = new URL(source.getAttribute('href'), window.location.href);
+    if (!['http:', 'https:'].includes(url.protocol)) return;
+    const link = document.createElement('a');
+    link.setAttribute('href', source.getAttribute('href'));
+    link.textContent = source.textContent.trim();
+    heading.replaceChildren(link);
+  });
+}
+
+/**
+ * Element children of a block cell, looking through Universal Editor richtext groups
+ * (div[data-aue-type="richtext"]), which only exist on AEM author.
+ * @param {Element} cell
+ * @returns {Element[]}
+ */
+export function cellChildren(cell) {
+  return [...cell.children].flatMap((child) => (
+    child.matches('div[data-aue-type="richtext"]') ? [...child.children] : [child]));
+}
+
+// columns variants built as their own blocks (blocks/columns-<variant>)
+const COLUMNS_VARIANTS = ['features', 'job-search', 'steps', 'media-split'];
+
+/**
+ * AEM author renders every columns component as `columns`, with its variant as an extra
+ * class from the `classes` property (e.g. `columns features`). Renames those blocks to
+ * their variant block (`columns-features`) before they are decorated.
+ * @param {Element} root a block, or a container of blocks
+ */
+export function applyColumnsVariants(root) {
+  const blocks = root.matches?.('div.columns') ? [root] : root.querySelectorAll('div.columns');
+  blocks.forEach((block) => {
+    if (block.dataset.blockStatus) return;
+    const variant = COLUMNS_VARIANTS.find((name) => block.classList.contains(name));
+    if (!variant) return;
+    const rest = [...block.classList].filter((c) => c !== 'columns' && c !== variant);
+    block.className = [`columns-${variant}`, ...rest].join(' ');
+  });
+}
+
+/**
    * load fonts.css and set a session storage flag
    */
 async function loadFonts() {
@@ -497,6 +583,8 @@ function decorateButtons(main) {
    */
 // eslint-disable-next-line import/prefer-default-export
 export async function decorateMain(main) {
+  // eslint-disable-next-line no-use-before-define
+  applyColumnsVariants(main);
   // hopefully forward compatible button decoration
   decorateButtons(main);
   decorateIcons(main);

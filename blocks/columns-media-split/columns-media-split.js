@@ -1,5 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { moveInstrumentation } from '../../scripts/scripts.js';
+import { cellChildren, moveInstrumentation } from '../../scripts/scripts.js';
 
 // source rendition rectangle1_1680x1200
 const IMAGE_SIZE = { width: 1680, height: 1200 };
@@ -42,8 +42,9 @@ export default function decorate(block) {
         return;
       }
       cell.classList.add('columns-media-split-content');
-      cell.querySelectorAll(':scope > ul').forEach((ul) => ul.classList.add('columns-media-split-checklist'));
-      const ctas = [...cell.querySelectorAll(':scope > p')].filter((p) => {
+      const children = cellChildren(cell);
+      children.filter((el) => el.tagName === 'UL').forEach((ul) => ul.classList.add('columns-media-split-checklist'));
+      const ctas = children.filter((el) => el.tagName === 'P').filter((p) => {
         const links = [...p.querySelectorAll('a[href]')];
         return links.length && p.textContent.trim() === links.map((a) => a.textContent).join('').trim();
       });

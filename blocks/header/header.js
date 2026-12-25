@@ -13,9 +13,13 @@
  *   tools      – remaining sections (CTA links, e.g. "Sign in")
  */
 
+import { fetchSiteFragment, restoreEscapedHeadingLinks } from '../../scripts/scripts.js';
+
 // horizontal (desktop) layout from 900px; below that the hamburger menu is used,
 // as on the source site, which collapses its nav at ~875px
 const DESKTOP_MQ = window.matchMedia('(width >= 900px)');
+// logo on dark, logo, monogram on dark, monogram (same order as the fragment's brand link)
+const BRAND_LOGOS = ['rh-logo-dark-bg', 'rh-logo', 'rh-monogram-dark-bg', 'rh-monogram'];
 
 function el(tag, className, attrs = {}) {
   const node = document.createElement(tag);
@@ -44,19 +48,37 @@ function svgIcon(name) {
 }
 
 /**
- * Fetches the nav fragment. Metadata-independent dual fetch:
- * /content first (local preview), then the site root (DA/EDS production).
+ * AEM author stores the nav page as components, which changes its shape: a linked heading
+ * arrives as escaped text, and each <hr> starts a new section (one led by an <h3>).
+ * Restores the fragment contract above so author and Edge Delivery render the same header.
  */
+function normalizeNavFragment(body) {
+  restoreEscapedHeadingLinks(body);
+  let owner = null;
+  [...body.children].filter((n) => n.tagName === 'DIV').forEach((section) => {
+    const lead = section.firstElementChild?.tagName;
+    if (lead === 'H2') {
+      owner = section;
+    } else if (lead === 'H3' && owner) {
+      owner.append(document.createElement('hr'), ...section.children);
+      section.remove();
+    } else {
+      owner = null;
+    }
+  });
+}
+
+/** Fetches the nav fragment (see getFragmentPaths for the lookup order). */
 async function fetchNavFragment() {
-  let resp = await fetch('/content/nav.plain.html');
-  if (!resp.ok) resp = await fetch('/nav.plain.html');
-  if (!resp.ok) return null;
+  const resp = await fetchSiteFragment('nav');
+  if (!resp) return null;
   const html = await resp.text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
   // resolve relative image paths against the fragment location, not the page
   doc.querySelectorAll('img[src]').forEach((img) => {
     img.src = new URL(img.getAttribute('src'), resp.url).pathname;
   });
+  normalizeNavFragment(doc.body);
   return doc.body;
 }
 
@@ -268,6 +290,13 @@ export default async function decorate(block) {
   // brand
   const brand = el('div', 'nav-brand');
   const brandLink = brandSection.querySelector('a') || brandSection;
+  if (brandLink.tagName === 'A' && !brandLink.querySelector('img')) {
+    // AEM author drops images placed inside a link: fall back to the bundled logo files
+    brandLink.setAttribute('aria-label', 'Robert Half home');
+    brandLink.replaceChildren(...BRAND_LOGOS.map((name) => el('img', '', {
+      src: `${window.hlx.codeBasePath}/icons/${name}.svg`, alt: '',
+    })));
+  }
   const logos = [...brandLink.querySelectorAll('img')];
   ['nav-logo-on-dark', 'nav-logo-default', 'nav-monogram-on-dark', 'nav-monogram-default']
     .forEach((cls, i) => logos[i]?.classList.add(cls));

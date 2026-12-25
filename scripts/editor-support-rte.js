@@ -51,6 +51,25 @@ export function decorateRichtext(container = document) {
         + 'the first paragraph', orphanElements);
       orphanElements.forEach((orphanElement) => deleteInstrumentation(orphanElement));
     } else {
+      // Instrument an existing element instead of adding a wrapper where possible, so blocks
+      // see the same markup on author as on Edge Delivery: a block cell that holds only this
+      // richtext becomes the editable itself, and so does a richtext of a single element.
+      const parent = element.parentElement;
+      const fillsCell = parent?.tagName === 'DIV' && !parent.attributes.length
+        && parent.childElementCount === siblings.length + 1;
+      const editable = (fillsCell && parent) || (!siblings.length && element);
+      if (editable) {
+        if (richtextResource) {
+          editable.dataset.aueResource = richtextResource;
+          editable.dataset.aueBehavior = 'component';
+        }
+        if (richtextProp) editable.dataset.aueProp = richtextProp;
+        if (richtextLabel) editable.dataset.aueLabel = richtextLabel;
+        if (richtextFilter) editable.dataset.aueFilter = richtextFilter;
+        editable.dataset.aueType = 'richtext';
+        // eslint-disable-next-line no-continue
+        continue;
+      }
       const group = document.createElement('div');
       if (richtextResource) {
         group.dataset.aueResource = richtextResource;

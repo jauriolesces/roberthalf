@@ -1,4 +1,4 @@
-import { moveInstrumentation } from '../../scripts/scripts.js';
+import { cellChildren, moveInstrumentation } from '../../scripts/scripts.js';
 
 /*
  * Columns Job Search (source: cmp-findjobsblock + rhcl-search-bar variant job-search).
@@ -297,7 +297,7 @@ function buildForm(labelText, linkParas) {
 /** Search column: replaces the button-label paragraph with the search form. */
 function decorateSearch(cell) {
   cell.classList.add('columns-job-search-search');
-  const children = [...cell.children];
+  const children = cellChildren(cell);
   const linkParas = children.filter(isLinkOnly);
   const textParas = children.filter((el) => el.tagName === 'P' && !isLinkOnly(el) && !el.querySelector('picture'));
 
@@ -313,7 +313,8 @@ function decorateSearch(cell) {
   if (labelPara) moveInstrumentation(labelPara, form);
 
   if (labelPara) labelPara.replaceWith(form);
-  else cell.append(form);
+  // on author the label may sit inside a richtext group: keep the form a direct child
+  if (form.parentElement !== cell) cell.append(form);
 
   // heading + intro copy share the grid row above the form (the matches column
   // starts level with the form on wide screens)
@@ -326,7 +327,7 @@ function decorateSearch(cell) {
 /** Matches column: the first list is a static vertical stepper. */
 function decorateMatches(cell) {
   cell.classList.add('columns-job-search-matches');
-  const list = cell.querySelector(':scope > ul, :scope > ol');
+  const list = cellChildren(cell).find((el) => el.tagName === 'UL' || el.tagName === 'OL');
   if (!list) return;
   list.classList.add('columns-job-search-steps');
   const first = list.querySelector(':scope > li');

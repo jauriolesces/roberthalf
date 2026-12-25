@@ -272,9 +272,10 @@
 
 /*
  * optional eyebrow above the card title (source rhcl-heading eyebrow: Noto Sans SemiBold,
- * uppercase, 4% tracking, #4e5257, 12/14.4px; 14/16.8px from 1024px; 10px above the title)
+ * uppercase, 4% tracking, #4e5257, 12/14.4px; 14/16.8px from 1024px; 10px above the title).
+ * On AEM author an empty paragraph may sit between the eyebrow and the title.
  */
-.cards-scroller .cards-scroller-card-body > p:first-child:has(+ h3) {
+.cards-scroller .cards-scroller-card-body > p:first-child:has(+ h3, + p:empty + h3) {
   /* 10px to the title = this margin + the card body's 8px flex gap */
   margin: 0 0 2px;
   color: var(--brand-text-secondary-color);
@@ -285,12 +286,13 @@
   text-transform: uppercase;
 }
 
-.cards-scroller .cards-scroller-card-body > p:first-child + h3 {
+.cards-scroller .cards-scroller-card-body > p:first-child + h3,
+.cards-scroller .cards-scroller-card-body > p:first-child + p:empty + h3 {
   margin-top: 0;
 }
 
 @media (width >= 1024px) {
-  .cards-scroller .cards-scroller-card-body > p:first-child:has(+ h3) {
+  .cards-scroller .cards-scroller-card-body > p:first-child:has(+ h3, + p:empty + h3) {
     font-size: 14px;
   }
 }
