@@ -704,6 +704,10 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
+  // AEM Sites Optimizer Preflight button in Sidekick, on preview pages only
+  if (window.location.hostname.endsWith('.aem.page')) {
+    import('../tools/sidekick/aem-sites-optimizer-preflight.js');
+  }
   await showExperimentationRail(doc, experimentationConfig);
 }
 
