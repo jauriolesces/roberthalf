@@ -13,7 +13,8 @@
     "/content/roberthalf/configuration:/.helix/config.json",
     "/content/roberthalf/metadata:/metadata.json",
     "/content/roberthalf/redirects:/redirects.json",
-    "/content/roberthalf/placeholders:/placeholders.json"
+    "/content/roberthalf/placeholders:/placeholders.json",
+    "/content/roberthalf/:/"
   ],
   "includes": [
     "/content/roberthalf/",

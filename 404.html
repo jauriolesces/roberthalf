@@ -4,6 +4,9 @@
 <head>
   <title>Page not found</title>
   <script type="text/javascript">
+    // the site root has no page of its own: send visitors to the US English home page,
+    // as www.roberthalf.com does
+    if (window.location.pathname === '/') window.location.replace('/us/en');
     window.isErrorPage = true;
     window.errorCode = '404';
   </script>
